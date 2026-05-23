@@ -1,0 +1,51 @@
+# NEXUS PRIME Configuration
+# Copy this to ~/.nexus-prime/config.yaml and customize
+
+model:
+  provider: ollama
+  model: llama3.2
+  base_url: http://localhost:11434
+  timeout: 120
+  max_retries: 3
+  temperature: 0.7
+  max_tokens: 4096
+
+runtime:
+  mode: reduced  # reduced, standard, enhanced
+  max_agents: 2
+  max_concurrent_tasks: 2
+  memory_limit_mb: 512
+  enable_gpu: false
+  enable_browser: true
+  enable_computer_control: false
+
+channels:
+  cli_enabled: true
+  web_enabled: true
+  web_host: 127.0.0.1
+  web_port: 7860
+  rest_api_enabled: true
+  rest_api_port: 8765
+  websocket_enabled: true
+  websocket_port: 8766
+  discord_enabled: false
+  discord_token: ""
+  telegram_enabled: false
+  telegram_token: ""
+  slack_enabled: false
+  slack_token: ""
+
+security:
+  auth_enabled: true
+  sandbox_code: true
+  audit_logging: true
+  dangerous_capabilities_disabled: true
+  allowed_paths:
+    - "~"
+
+memory:
+  short_term_max: 20
+  episodic_max: 1000
+  semantic_max: 5000
+  auto_summarize: true
+  auto_prune: true

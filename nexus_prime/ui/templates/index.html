@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS PRIME</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar">
+    <div id="logo">
+      <span class="logo-icon">N</span>
+      <span class="logo-text">NEXUS PRIME</span>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">INTERFACE</div>
+      <button class="nav-item active" data-page="chat">
+        <span class="nav-icon">C</span> Chat
+      </button>
+      <button class="nav-item" data-page="tasks">
+        <span class="nav-icon">T</span> Tasks
+      </button>
+      <button class="nav-item" data-page="agents">
+        <span class="nav-icon">A</span> Agents
+      </button>
+      <button class="nav-item" data-page="memory">
+        <span class="nav-icon">M</span> Memory
+      </button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">SYSTEM</div>
+      <button class="nav-item" data-page="plugins">
+        <span class="nav-icon">P</span> Plugins
+      </button>
+      <button class="nav-item" data-page="diagnostics">
+        <span class="nav-icon">D</span> Diagnostics
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-icon">S</span> Settings
+      </button>
+    </div>
+    <div id="system-status">
+      <div id="status-dot" class="status-healthy"></div>
+      <span id="status-text">System Ready</span>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Chat Page -->
+    <div id="chat-page" class="page active">
+      <div class="page-header">
+        <h1>Chat</h1>
+        <div class="page-actions">
+          <button id="clear-chat" class="btn btn-secondary">Clear</button>
+        </div>
+      </div>
+      <div id="chat-messages">
+        <div class="message system-message">
+          <div class="message-content">NEXUS PRIME is ready. Ask me anything or give me a task to execute.</div>
+        </div>
+      </div>
+      <div id="chat-input-area">
+        <textarea id="chat-input" placeholder="Type your message... (Enter to send, Shift+Enter for newline)" rows="1"></textarea>
+        <button id="send-btn" class="btn btn-primary">Send</button>
+      </div>
+    </div>
+
+    <!-- Tasks Page -->
+    <div id="tasks-page" class="page">
+      <div class="page-header"><h1>Task Timeline</h1></div>
+      <div id="tasks-list" class="content-area"></div>
+    </div>
+
+    <!-- Agents Page -->
+    <div id="agents-page" class="page">
+      <div class="page-header"><h1>Agent Status</h1></div>
+      <div id="agents-list" class="content-area"></div>
+    </div>
+
+    <!-- Memory Page -->
+    <div id="memory-page" class="page">
+      <div class="page-header">
+        <h1>Memory Inspector</h1>
+        <div class="page-actions">
+          <button id="memory-search-btn" class="btn btn-secondary">Search</button>
+        </div>
+      </div>
+      <div id="memory-search-area" style="display:none">
+        <input type="text" id="memory-search-input" placeholder="Search memories...">
+      </div>
+      <div id="memory-list" class="content-area"></div>
+    </div>
+
+    <!-- Plugins Page -->
+    <div id="plugins-page" class="page">
+      <div class="page-header"><h1>Plugin Manager</h1></div>
+      <div id="plugins-list" class="content-area"></div>
+    </div>
+
+    <!-- Diagnostics Page -->
+    <div id="diagnostics-page" class="page">
+      <div class="page-header">
+        <h1>Diagnostics</h1>
+        <div class="page-actions">
+          <button id="run-diagnostics" class="btn btn-primary">Run Checks</button>
+        </div>
+      </div>
+      <div id="diagnostics-output" class="content-area">
+        <div class="card"><h3>System Health</h3><p>Click "Run Checks" to see diagnostics.</p></div>
+      </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settings-page" class="page">
+      <div class="page-header"><h1>Settings</h1></div>
+      <div class="content-area">
+        <div class="card">
+          <h3>Model Configuration</h3>
+          <div class="form-group"><label>Provider</label><input type="text" id="setting-provider" value="ollama"></div>
+          <div class="form-group"><label>Model</label><input type="text" id="setting-model" value="llama3.2"></div>
+          <div class="form-group"><label>Base URL</label><input type="text" id="setting-baseurl" value="http://localhost:11434"></div>
+          <button id="save-settings" class="btn btn-primary">Save</button>
+        </div>
+        <div class="card">
+          <h3>Runtime Mode</h3>
+          <div id="current-mode">Mode: reduced</div>
+          <p style="color:var(--text-muted);font-size:0.85em">Modes: reduced (4GB+), standard (8GB+), enhanced (16GB+ with GPU)</p>
+        </div>
+        <div class="card">
+          <h3>Channels</h3>
+          <div class="form-group"><label><input type="checkbox" checked> CLI</label></div>
+          <div class="form-group"><label><input type="checkbox" checked> Web UI</label></div>
+          <div class="form-group"><label><input type="checkbox" checked> REST API</label></div>
+          <div class="form-group"><label><input type="checkbox"> Discord</label></div>
+          <div class="form-group"><label><input type="checkbox"> Telegram</label></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

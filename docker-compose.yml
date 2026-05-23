@@ -1,0 +1,45 @@
+# NEXUS PRIME - Docker Compose
+version: "3.8"
+
+services:
+  nexus-prime:
+    build: .
+    container_name: nexus-prime
+    ports:
+      - "7860:7860"   # Web UI
+      - "8765:8765"   # REST API
+      - "8766:8766"   # WebSocket
+    volumes:
+      - nexus-data:/root/.nexus-prime
+    environment:
+      - NEXUS_MODE=standard
+      - NEXUS_DEBUG=false
+      # Point to Ollama on the host or another container
+      - NEXUS_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    # For web mode, override command:
+    # command: ["python", "-m", "nexus_prime.main", "--mode", "web", "--host", "0.0.0.0"]
+
+  # Optional: Ollama sidecar
+  ollama:
+    image: ollama/ollama:latest
+    container_name: nexus-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+    # Uncomment for GPU:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  nexus-data:
+  ollama-data:

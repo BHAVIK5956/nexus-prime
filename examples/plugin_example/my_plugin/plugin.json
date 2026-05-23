@@ -1,0 +1,9 @@
+{
+  "name": "hello_world",
+  "version": "0.1.0",
+  "description": "Example plugin for NEXUS PRIME",
+  "author": "Nexus Prime Community",
+  "entry_point": "main.py",
+  "permissions": ["read"],
+  "category": "example"
+}

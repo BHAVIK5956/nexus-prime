@@ -1,0 +1,20 @@
+# NEXUS PRIME - Docker Ignore
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.gitignore
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+logs/
+state/
+*.log
+.nexus-prime/
+.DS_Store
+Thumbs.db
+*.env
+*.key
+*.pem
